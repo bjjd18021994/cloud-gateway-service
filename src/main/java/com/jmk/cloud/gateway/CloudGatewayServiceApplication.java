@@ -28,6 +28,7 @@ public class CloudGatewayServiceApplication {
 	@GetMapping(value = "/token")
 	public Mono<Model> getHome(@AuthenticationPrincipal OidcUser oidcUser, Model model,@RegisteredOAuth2AuthorizedClient OAuth2AuthorizedClient authorizedClient) {
 		model.addAttribute("username", oidcUser.getName());
+        model.addAttribute("username", oidcUser.getName());
         model.addAttribute("idToken", oidcUser.getIdToken().getTokenValue());
         model.addAttribute("accessToken", authorizedClient.getAccessToken().getTokenValue());
 		return Mono.just(model);
